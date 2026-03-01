@@ -2,9 +2,6 @@
 -- Moving Sale - Initial Schema
 -- ============================================
 
--- Enable required extensions
-create extension if not exists "uuid-ossp";
-
 -- ============================================
 -- Custom Types
 -- ============================================
@@ -27,7 +24,7 @@ create table public.profiles (
 
 -- Photos (uploaded room/space images)
 create table public.photos (
-  id uuid default uuid_generate_v4() primary key,
+  id uuid default gen_random_uuid() primary key,
   user_id uuid references public.profiles(id) on delete cascade not null,
   storage_path text not null,
   public_url text not null,
@@ -38,7 +35,7 @@ create table public.photos (
 
 -- Listings (individual items for sale)
 create table public.listings (
-  id uuid default uuid_generate_v4() primary key,
+  id uuid default gen_random_uuid() primary key,
   user_id uuid references public.profiles(id) on delete cascade not null,
   photo_id uuid references public.photos(id) on delete set null,
   title text not null,
@@ -54,7 +51,7 @@ create table public.listings (
 
 -- Orders (completed purchases)
 create table public.orders (
-  id uuid default uuid_generate_v4() primary key,
+  id uuid default gen_random_uuid() primary key,
   listing_id uuid references public.listings(id) on delete set null,
   seller_id uuid references public.profiles(id) on delete set null,
   buyer_email text not null,
